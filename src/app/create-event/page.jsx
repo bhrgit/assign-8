@@ -46,7 +46,9 @@ export default function CreateEventPage() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        authorization: "user logged in",
       },
+            
       body: JSON.stringify({
         title: event.target.title.value,
         type: event.target.type.value,

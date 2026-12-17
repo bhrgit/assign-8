@@ -59,6 +59,7 @@ const EditEventDialog = ({ event }) => {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
+            authorization: "user logged in",
           },
           body: JSON.stringify(updatedEvent),
         },
