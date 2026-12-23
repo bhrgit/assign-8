@@ -7,13 +7,33 @@ export default async function MyJoinedPage() {
     headers: await headers(),
   });
   const userEmail = session?.user?.email;
-  const response = await fetch(`http://localhost:8000/my-events/${userEmail}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
+
+  const jwtToken = await auth.api.getToken({
+    headers: await headers(),
   });
-  const joinedEvents = await response.json();
+  const token= jwtToken?.token;
+
+  let joinedEvents = [];
+
+  if (userEmail) {
+    try {
+      const response = await fetch(`http://localhost:8000/my-events/${userEmail}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const responseData = await response.json();
+        joinedEvents = Array.isArray(responseData) ? responseData : [];
+      }
+    } catch (error) {
+      console.error("Failed to load joined events:", error);
+    }
+  }
+
   const sortedJoinedEvents = [...joinedEvents].sort((first, second) => {
     const firstDate = new Date(first.eventDate).getTime();
     const secondDate = new Date(second.eventDate).getTime();
@@ -25,7 +45,7 @@ export default async function MyJoinedPage() {
 
   return (
     <main className="min-h-[calc(100vh-66px)] bg-[#fafafa] px-5 py-10 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-300">
         <header className="mb-8">
           <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-700 uppercase">
             Volunteer Schedule

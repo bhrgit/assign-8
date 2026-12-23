@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+
 const eventTypes = [
   "Donation",
   "Food Drive",
@@ -52,14 +53,19 @@ const EditEventDialog = ({ event }) => {
       description: formData.get("description"),
     };
 
-    try {
+    
+
+    const jwtToken = await getTokenFromClient();
+      
+      
+
       const response = await fetch(
         `http://localhost:8000/events/${event._id}`,
         {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            authorization: "user logged in",
+            authorization: `Bearer ${jwtToken}`,
           },
           body: JSON.stringify(updatedEvent),
         },
@@ -72,13 +78,10 @@ const EditEventDialog = ({ event }) => {
 
       setOpen(false);
       router.refresh();
-    } catch (requestError) {
-      console.error("Failed to update event:", requestError);
-      setError("Could not reach the server. Please try again.");
-    } finally {
+    
       setIsSaving(false);
     }
-  }
+  ;
 
   return (
     <Dialog
