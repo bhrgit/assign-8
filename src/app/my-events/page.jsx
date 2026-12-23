@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import JoinedCard from "@/components/joined-card";
 import { auth } from "@/lib/auth";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 export default async function MyJoinedPage() {
   const session = await auth.api.getSession({
@@ -8,10 +9,7 @@ export default async function MyJoinedPage() {
   });
   const userEmail = session?.user?.email;
 
-  const jwtToken = await auth.api.getToken({
-    headers: await headers(),
-  });
-  const token= jwtToken?.token;
+  const token= await getTokenFromServer();
 
   let joinedEvents = [];
 

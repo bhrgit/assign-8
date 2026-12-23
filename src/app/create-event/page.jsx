@@ -4,6 +4,8 @@ import { Send } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "@/components/ui/toast";
+import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const imagePresets = [
   {
@@ -31,6 +33,7 @@ const imagePresets = [
 export default function CreateEventPage() {
   const [eventType, setEventType] = useState("Donation");
   const [imageUrl, setImageUrl] = useState(imagePresets[0].image);
+  const { data: currentSession } = authClient.useSession();
 
   // This gives the date input a minimum value of tomorrow.
   const tomorrow = new Date();
@@ -40,13 +43,36 @@ export default function CreateEventPage() {
   async function handleSubmit (event) {
     event.preventDefault();
 
+    const { data: session, error: sessionError } =
+      await authClient.getSession();
+    if (sessionError) {
+      console.error("Failed to retrieve session:", sessionError);
+      toast.add({
+        type: "error",
+        description: "Unable to verify your session. Please try again.",
+      });
+      return;
+    }
+    if (!session) {
+      toast.add({
+        type: "error",
+        description: "Please sign in before creating an event.",
+      });
+      return;
+    }
+
+    const creatorEmail = session?.user?.email;
+    const creatorName = session?.user?.name;
+
 // "http://localhost:8000/events/create-event"
+
+    const jwtToken = await getTokenFromClient();
 
     const res= await fetch("http://localhost:8000/create-event", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        authorization: "user logged in",
+        authorization: `Bearer ${jwtToken}`,
       },
             
       body: JSON.stringify({
@@ -56,8 +82,8 @@ export default function CreateEventPage() {
         date: event.target.date.value,
         image: event.target.image.value,
         description: event.target.description.value,
-        creatorEmail: "bahar.dhaka@bondhon.org",
-        creatorName: "Bahar Uddin",
+        creatorEmail: creatorEmail,
+        creatorName: creatorName,
         volunteers: ["Sajid Hasan", "Farhan Ali", "Rafiul Karim"],
       }),
     });
@@ -98,7 +124,7 @@ export default function CreateEventPage() {
           <p className="mt-2 max-w-[520px] text-[14px] leading-[1.55] text-slate-600">
             Publish a new community initiative in Dhaka. Your coordinator email
             <span className="ml-1 font-semibold text-slate-800">
-              XXXX.dhaka@bondhon.org
+              {currentSession?.user?.email ?? "XXXX.dhaka@bondhon.org"}
             </span>
             <span> will be attached automatically.</span>
           </p>

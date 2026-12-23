@@ -1,6 +1,6 @@
 import { authClient } from "@/lib/auth-client";
 
-const getTokenFromClient = async () => {
+export const getTokenFromClient = async () => {
   try {
     const { data, error } = await authClient.token();
     return data?.token;

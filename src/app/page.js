@@ -7,23 +7,8 @@ import EventCard from "@/components/event-card";
 import FeatureSection from "@/components/feature-section";
 
 export default async function Home() {
-  const response = await fetch("http://localhost:8000/events");
-  const events = await response.json();
-  const now = new Date();
-  const today = new Date(
-    now.getTime() - now.getTimezoneOffset() * 60_000,
-  ).toISOString().slice(0, 10);
-
-  const upcomingEvents = events
-    .filter((event) => {
-      const eventDate = new Date(event.date);
-      return (
-        !Number.isNaN(eventDate.getTime()) &&
-        String(event.date).slice(0, 10) >= today
-      );
-    })
-    .sort((first, second) => new Date(first.date) - new Date(second.date))
-    .slice(0, 6);
+  const response = await fetch("http://localhost:8000/upcomingEvents");
+  const upcomingEvents = await response.json();
 
   return (
     <main>

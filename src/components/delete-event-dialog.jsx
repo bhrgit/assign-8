@@ -14,6 +14,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
+
 
 const DeleteEventDialog = ({ event }) => {
   const router = useRouter();
@@ -25,11 +27,18 @@ const DeleteEventDialog = ({ event }) => {
     setIsDeleting(true);
     setError("");
 
+    const jwtToken = await getTokenFromClient();
     try {
       const response = await fetch(
         `http://localhost:8000/events/${event._id}`,
-        { method: "DELETE" },
+        {
+          method: "DELETE",
+          headers: {
+            authorization: `Bearer ${jwtToken}`,
+          },
+        },
       );
+
       const result = await response.json();
 
       if (!response.ok) {

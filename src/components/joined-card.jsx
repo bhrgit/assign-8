@@ -11,6 +11,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
+
 
 const typeColors = {
   Donation: "bg-amber-100 text-amber-800",
@@ -45,10 +47,14 @@ const JoinedCard = ({ joinedEvent }) => {
     typeColors[joinedEvent.type] || "bg-slate-100 text-slate-700";
 
   const handleCancelAttendance = async () => {
+    const jwtToken = await getTokenFromClient();
     const res = await fetch(
       `http://localhost:8000/my-events/${joinedEvent.eventId}`,
       {
         method: "DELETE",
+        headers: {
+          authorization: `Bearer ${jwtToken}`,
+        },
       },
     );
     const data = await res.json();
@@ -121,7 +127,7 @@ const JoinedCard = ({ joinedEvent }) => {
         <div className="mt-auto flex items-center gap-1.5 pt-4">
           <Link
             className="inline-flex h-8 flex-1 items-center justify-center rounded-lg bg-emerald-800 text-[11px] font-bold text-white shadow-sm transition hover:bg-emerald-900"
-            href={`/events/${joinedEvent?._id}`}
+            href={`/events/${joinedEvent?.eventId}`}
           >
             View Event
           </Link>
