@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input"
 import Link from 'next/link';
 import { authClient } from "@/lib/auth-client"; //import the auth client
+import { createAuthClient } from "better-auth/client";
 import { redirect } from 'next/navigation';
 import { toast } from "@/components/ui/toast"
 
@@ -47,6 +48,12 @@ const SignInPage = () => {
       redirect("/");    
     }
     }
+  const handleGoogleSignIn = async () => {
+    const resData = await authClient.signIn.social({
+      provider: "google",
+    })
+    console.log('after google sign in resData:', resData);
+  };
 
     return (
         <div className="bg-gray-100">
@@ -79,7 +86,7 @@ const SignInPage = () => {
               </Field>
               <Field>
                 <Button className="bg-emerald-800 hover:bg-emerald-700" type="submit">Login</Button>
-                <Button variant="outline" type="button">
+                <Button onClick={handleGoogleSignIn} variant="outline" type="button">
                   Login with Google
                 </Button>
                 <FieldDescription className="text-center">
