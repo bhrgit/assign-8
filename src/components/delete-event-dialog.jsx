@@ -30,7 +30,7 @@ const DeleteEventDialog = ({ event }) => {
     const jwtToken = await getTokenFromClient();
     try {
       const response = await fetch(
-        `http://localhost:8000/events/${event._id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/events/${event._id}`,
         {
           method: "DELETE",
           headers: {

@@ -18,7 +18,7 @@ export default async function ManageEventPage() {
 
   if (userEmail) {
     try {
-  const response = await fetch(`http://localhost:8000/manage-event/${userEmail}`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/manage-event/${userEmail}`, {
     cache: "no-store",
     headers: {
       authorization: `Bearer ${jwtToken}`,

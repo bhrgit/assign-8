@@ -49,7 +49,7 @@ const JoinedCard = ({ joinedEvent }) => {
   const handleCancelAttendance = async () => {
     const jwtToken = await getTokenFromClient();
     const res = await fetch(
-      `http://localhost:8000/my-events/${joinedEvent.eventId}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/my-events/${joinedEvent.eventId}`,
       {
         method: "DELETE",
         headers: {

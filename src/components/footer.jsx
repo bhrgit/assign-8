@@ -120,7 +120,7 @@ export default function Footer() {
                   size={12}
                 />
                 <a className="hover:text-white" href="tel:+8801109626652">
-                  +880 1109-626652 (24/7 Relief Line)
+                  +880 1109-626652
                 </a>
               </p>
               <p className="flex gap-2">
@@ -131,9 +131,9 @@ export default function Footer() {
                 />
                 <a
                   className="hover:text-white"
-                  href="mailto:hello@bondhondhaka.org"
+                  href="mailto:bhr.shipaichi@gmail.com"
                 >
-                  hello@bondhondhaka.org
+                  bhr.shipaichi@gmail.com
                 </a>
               </p>
             </address>
@@ -142,8 +142,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-slate-700/70 pt-4 text-[9px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 Bondhon Dhaka Community Initiative. Built for Next.js Social
-            Impact.
+            © 2026 Bondhon Dhaka Community Initiative by Bahar. Built for Next.js full-stack development.
           </p>
           <div className="flex gap-5">
             <Link

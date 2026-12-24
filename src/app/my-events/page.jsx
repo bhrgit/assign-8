@@ -15,7 +15,7 @@ export default async function MyJoinedPage() {
 
   if (userEmail) {
     try {
-      const response = await fetch(`http://localhost:8000/my-events/${userEmail}`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/my-events/${userEmail}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

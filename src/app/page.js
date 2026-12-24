@@ -7,7 +7,7 @@ import EventCard from "@/components/event-card";
 import FeatureSection from "@/components/feature-section";
 
 export default async function Home() {
-  const response = await fetch("http://localhost:8000/upcomingEvents");
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/upcomingEvents`);
   const upcomingEvents = await response.json();
 
   return (
