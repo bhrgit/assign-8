@@ -1,7 +1,7 @@
 import EventCard from "@/components/event-card";
 
 export default async function AllEventsPage() {
-  const response = await fetch("http://localhost:8000/events");
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`);
   const events = await response.json();
 
   return (

@@ -3,7 +3,7 @@ import EventDetailsCard from "@/components/event-details-card";
 
 export default async function EventDetailsPage({ params }) {
   const { id } = await params;
-  const response = await fetch("http://localhost:8000/events", {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
     cache: "no-store",
   });
   const events = await response.json();
