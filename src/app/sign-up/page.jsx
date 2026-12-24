@@ -46,6 +46,12 @@ const SignUpPage = () => {
     redirect("/");    
   }
   }
+  const handleGoogleSignIn = async () => {
+      const resData = await authClient.signIn.social({
+        provider: "google",
+      })
+      console.log('after google sign in resData:', resData);
+    };
   
 
     return (
@@ -95,8 +101,8 @@ const SignUpPage = () => {
             <FieldGroup>
               <Field>
                 <Button className="bg-emerald-800 hover:bg-emerald-700" type="submit">Create Account</Button>
-                <Button variant="outline" type="button">
-                  Sign up with Google
+                <Button variant="outline" type="button" onClick={handleGoogleSignIn}>
+                  Sign in with Google
                 </Button>
                 <FieldDescription className="px-6 text-center">
                   Already have an account? <Link href="/sign-in">Sign in</Link>
